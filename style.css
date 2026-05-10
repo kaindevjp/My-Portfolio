@@ -422,6 +422,21 @@ section[id] {
   color: var(--color-muted);
 }
 
+.work-card__link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.work-card__link:hover {
+  border-bottom-color: var(--color-primary);
+}
+
 /* =====================================================
    料金セクション
    ===================================================== */
