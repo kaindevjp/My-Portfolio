@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- #6 titleタグを更新 -->
+  <title>Web制作 / Kain Portfolio</title>
+  <!-- metaディスクリプション -->
+  <meta name="description" content="中小企業・個人事業主向けに、集客に強いWebサイトを低価格で制作します。HTML/CSSを中心としたシンプルで高品質なWeb制作代行サービスです。">
+  <!-- OGPタグ -->
+  <!-- #7 og:titleを更新 -->
+  <meta property="og:title" content="Web制作 / Kain Portfolio">
+  <meta property="og:description" content="中小企業・個人事業主向けに、集客に強いWebサイトを低価格で制作します。">
+  <meta property="og:type" content="website">
+  <!-- #10 og:localeを追加 -->
+  <meta property="og:locale" content="ja_JP">
+  <!-- 絵文字favicon（画像ファイル不要） -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー／ナビゲーション -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- #1 サイト名・ロゴを Kain Portfolio に変更 -->
+      <a href="#top" class="header__logo">Web制作 / Kain Portfolio</a>
+      <nav class="header__nav" aria-label="メインナビゲーション">
+        <a href="#about"   class="header__nav-link">プロフィール</a>
+        <a href="#works"   class="header__nav-link">実績</a>
+        <a href="#pricing" class="header__nav-link">料金</a>
+        <a href="#contact" class="header__nav-link">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- すべてのメインコンテンツを main タグで囲む -->
+  <main>
+
+    <!-- ヒーローセクション -->
+    <section id="top" class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title">あなたのビジネスを、<br>Webで加速する。</h1>
+        <p class="hero__sub">中小企業・個人事業主向けに、集客に強いWebサイトを低価格で制作します。</p>
+        <div class="hero__cta">
+          <a href="#works"   class="btn btn--accent">制作実績を見る</a>
+          <a href="#pricing" class="btn btn--outline">料金を確認する</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- プロフィールセクション -->
+    <section id="about" class="section about">
+      <div class="container">
+        <h2 class="section__title">制作者について</h2>
+        <p class="section__subtitle">丁寧・迅速・低価格なWeb制作をご提供します。</p>
+        <div class="about__inner">
+          <!-- #4 イニシャルを T → K に変更 -->
+          <div class="about__avatar" aria-hidden="true">K</div>
+          <div class="about__content">
+            <!-- #2 プロフィール名を Kain に変更 -->
+            <h3 class="about__name">Kain</h3>
+            <!-- #3 キャッチコピーを更新 -->
+            <p class="about__catch">シンプルで伝わるWebを、あなたのそばに。</p>
+            <p class="about__bio">
+              Web制作の学習を経て、フリーランスとして活動を開始したばかりです。
+              HTMLとCSSを中心に、スマートフォンでも見やすいレスポンシブサイトの制作を得意としています。
+              丁寧なヒアリングと迅速な対応を心がけており、まずはお気軽にご相談ください。
+            </p>
+            <!-- 得意スキルのタグ一覧 -->
+            <ul class="about__skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>レスポンシブ対応</li>
+              <li>SEO基礎対策</li>
+              <li>LP制作</li>
+              <li>コーポレートサイト</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 実績セクション -->
+    <section id="works" class="section works">
+      <div class="container">
+        <h2 class="section__title">制作実績</h2>
+        <p class="section__subtitle">これまでに手がけたWebサイト制作の一部をご紹介します。</p>
+
+        <div class="works__grid">
+
+          <!-- 実績カード1 -->
+          <div class="work-card">
+            <div class="work-card__accent"></div>
+            <div class="work-card__body">
+              <div class="work-card__icon" aria-hidden="true">🍜</div>
+              <h3 class="work-card__title">飲食店ランディングページ</h3>
+              <p class="work-card__client">さくら食堂</p>
+              <ul class="work-card__meta">
+                <li>⏱ 制作期間：3日</li>
+                <li>🛠 使用技術：HTML・CSS</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 実績カード2 -->
+          <div class="work-card">
+            <div class="work-card__accent"></div>
+            <div class="work-card__body">
+              <div class="work-card__icon" aria-hidden="true">🤲</div>
+              <h3 class="work-card__title">整体院コーポレートサイト</h3>
+              <p class="work-card__client">癒しの手整体院</p>
+              <ul class="work-card__meta">
+                <li>⏱ 制作期間：5日</li>
+                <li>🛠 使用技術：HTML・CSS</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 実績カード3 -->
+          <div class="work-card">
+            <div class="work-card__accent"></div>
+            <div class="work-card__body">
+              <div class="work-card__icon" aria-hidden="true">💻</div>
+              <h3 class="work-card__title">フリーランスエンジニアのポートフォリオ</h3>
+              <p class="work-card__client">田中一郎</p>
+              <ul class="work-card__meta">
+                <li>⏱ 制作期間：4日</li>
+                <li>🛠 使用技術：HTML・CSS</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 料金セクション -->
+    <section id="pricing" class="section pricing">
+      <div class="container">
+        <h2 class="section__title">料金プラン</h2>
+        <p class="section__subtitle">明確な料金体系で、安心してご依頼いただけます。</p>
+
+        <div class="pricing__grid">
+
+          <!-- ライトプラン -->
+          <div class="plan-card">
+            <div class="plan-card__header">
+              <h3 class="plan-card__name">ライトプラン</h3>
+              <!-- #8 税込表記を追加 -->
+              <p class="plan-card__price">¥<span class="plan-card__price-num">29,800</span>（税込）</p>
+            </div>
+            <ul class="plan-card__features">
+              <li>✅ LP 1ページ</li>
+              <li>✅ 制作期間：3〜5日</li>
+              <li>✅ 修正：2回まで</li>
+            </ul>
+            <a href="#contact" class="btn btn--plan">このプランで相談する</a>
+          </div>
+
+          <!-- スタンダードプラン（おすすめ・強調） -->
+          <div class="plan-card plan-card--featured">
+            <div class="plan-card__badge">人気 No.1</div>
+            <div class="plan-card__header">
+              <h3 class="plan-card__name">スタンダードプラン</h3>
+              <p class="plan-card__recommend">おすすめ</p>
+              <!-- #8 税込表記を追加 -->
+              <p class="plan-card__price">¥<span class="plan-card__price-num">59,800</span>（税込）</p>
+            </div>
+            <ul class="plan-card__features">
+              <li>✅ 〜4ページ</li>
+              <li>✅ 制作期間：7〜10日</li>
+              <li>✅ 修正：5回まで</li>
+            </ul>
+            <a href="#contact" class="btn btn--accent">このプランで相談する</a>
+          </div>
+
+          <!-- プレミアムプラン -->
+          <div class="plan-card">
+            <div class="plan-card__header">
+              <h3 class="plan-card__name">プレミアムプラン</h3>
+              <!-- #8 税込表記を追加 -->
+              <p class="plan-card__price">¥<span class="plan-card__price-num">98,000</span>（税込）</p>
+            </div>
+            <ul class="plan-card__features">
+              <li>✅ 〜8ページ</li>
+              <li>✅ 制作期間：14〜20日</li>
+              <li>✅ 修正：無制限</li>
+              <li>✅ SEO対策込み</li>
+            </ul>
+            <a href="#contact" class="btn btn--plan">このプランで相談する</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせセクション -->
+    <section id="contact" class="section contact">
+      <div class="container contact__inner">
+        <h2 class="section__title section__title--white">お問い合わせ</h2>
+        <p class="contact__body">
+          2営業日以内にご返信いたします。<br>まずはお気軽にご連絡ください。
+        </p>
+        <a href="mailto:kain.dev.jp@gmail.com" class="contact__email">kain.dev.jp@gmail.com</a>
+        <!-- Googleフォームへのリンクボタン（新しいタブで開く） -->
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe00ZRpvELq-42AkcxjxbevVypHVNlTVD9RGu_NpBifR7V_5A/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn btn--form">
+          <span aria-hidden="true">📝</span> お問い合わせフォームはこちら
+        </a>
+        <p class="contact__hours">対応時間：平日 9:00〜18:00</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container">
+      <!-- #5 フッターの表記を更新 -->
+      <p class="footer__copy">© 2026 Kain. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

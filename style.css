@@ -1,0 +1,773 @@
+/* =====================================================
+   CSS変数定義
+   ===================================================== */
+:root {
+  --color-primary:    #2563EB;   /* メインカラー（青） */
+  --color-accent:     #F59E0B;   /* アクセント（オレンジ） */
+  --color-bg:         #F8FAFC;   /* 背景（薄いグレー） */
+  --color-text:       #1E293B;   /* テキスト（濃いネイビー） */
+  --color-muted:      #64748B;   /* サブテキスト */
+  --color-white:      #ffffff;
+  --color-footer-bg:  #0F172A;   /* フッター背景 */
+  --color-border:     #E2E8F0;   /* 区切り線 */
+
+  --shadow-card:      0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.15);
+  --radius:           12px;
+  --container-width:  1100px;
+  --header-height:    64px;      /* 固定ヘッダーの高さ */
+}
+
+/* =====================================================
+   リセット・基本設定
+   ===================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* CSSのみでスムーズスクロールを実現 */
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* #10 キーボード操作時のフォーカスリング（アクセシビリティ対応） */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =====================================================
+   コンテナ（中央寄せ・最大幅）
+   ===================================================== */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =====================================================
+   セクション共通スタイル
+   ===================================================== */
+.section {
+  padding: 88px 0;
+}
+
+/* #8 固定ヘッダーにアンカーが隠れないようオフセットをヘッダー高さに連動 */
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 8px);
+}
+
+/* セクションタイトル */
+.section__title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* タイトル下のアクセントライン */
+.section__title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+  margin: 14px auto 0;
+}
+
+/* 白背景セクション用タイトル */
+.section__title--white {
+  color: var(--color-white);
+}
+
+.section__title--white::after {
+  background-color: var(--color-accent);
+}
+
+.section__subtitle {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-top: 8px;
+  margin-bottom: 52px;
+}
+
+/* =====================================================
+   ボタン共通
+   ===================================================== */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+/* アクセントカラーボタン（オレンジ） */
+.btn--accent {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* アウトラインボタン（白枠・ヒーロー用） */
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+/* プランボタン（青） */
+.btn--plan {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  width: 100%;
+}
+
+/* #3 Googleフォームへのリンクボタン（お問い合わせセクション用） */
+.btn--form {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 2px solid var(--color-white);
+  display: block;
+  max-width: 360px;
+  margin: 0 auto 32px;
+}
+
+.btn--form:hover {
+  background-color: transparent;
+  color: var(--color-white);
+}
+
+/* =====================================================
+   ヘッダー（固定）
+   ===================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background-color: var(--color-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* ロゴテキスト */
+.header__logo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ナビゲーション（4リンクに対応してgapを調整） */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header__nav-link {
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  position: relative;
+  transition: color 0.2s;
+}
+
+/* ホバー時の下線アニメーション */
+.header__nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.header__nav-link:hover {
+  color: var(--color-primary);
+}
+
+.header__nav-link:hover::after {
+  width: 100%;
+}
+
+/* =====================================================
+   ヒーローセクション
+   ===================================================== */
+.hero {
+  /* ヘッダー高さ分だけpadding-topを増やしてコンテンツが隠れないようにする */
+  padding-top: calc(var(--header-height) + 80px);
+  padding-bottom: 100px;
+  background: linear-gradient(135deg, #1e40af 0%, var(--color-primary) 55%, #3b82f6 100%);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.hero__inner {
+  max-width: 760px;
+}
+
+.hero__title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.38;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+.hero__sub {
+  font-size: 1.1rem;
+  opacity: 0.92;
+  margin-bottom: 48px;
+  line-height: 1.85;
+}
+
+.hero__cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+   #11 プロフィールセクション
+   ===================================================== */
+.about {
+  background-color: var(--color-white);
+}
+
+/* 横並びレイアウト */
+.about__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 52px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* イニシャルアイコン（CSSのみで実装） */
+.about__avatar {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  color: var(--color-white);
+  font-size: 3rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.32);
+  letter-spacing: 0;
+}
+
+.about__content {
+  flex: 1;
+}
+
+.about__name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+.about__catch {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+.about__bio {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+/* スキルタグ一覧 */
+.about__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about__skills li {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 18px;
+  border-radius: 99px;
+  border: 1.5px solid var(--color-primary);
+}
+
+/* =====================================================
+   実績セクション
+   ===================================================== */
+.works {
+  background-color: var(--color-bg);
+}
+
+/* 3カラムグリッド */
+.works__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* 実績カード */
+.work-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* カード上部のメインカラー装飾帯 */
+.work-card__accent {
+  height: 6px;
+  background-color: var(--color-primary);
+}
+
+.work-card__body {
+  padding: 28px 24px 32px;
+}
+
+/* 絵文字アイコン */
+.work-card__icon {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+}
+
+.work-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+/* クライアント名（青） */
+.work-card__client {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 18px;
+}
+
+.work-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.work-card__meta li {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* =====================================================
+   料金セクション
+   ===================================================== */
+.pricing {
+  background-color: var(--color-white);
+}
+
+/* 3カラムグリッド */
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* プランカード */
+.plan-card {
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  padding: 40px 28px 32px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* おすすめプランの強調スタイル */
+.plan-card--featured {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.05);
+  box-shadow: 0 10px 36px rgba(37, 99, 235, 0.38);
+}
+
+.plan-card--featured:hover {
+  transform: scale(1.05) translateY(-4px);
+}
+
+/* 人気No.1バッジ */
+.plan-card__badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 18px;
+  border-radius: 99px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.plan-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-card__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* おすすめプランのプラン名（白） */
+.plan-card--featured .plan-card__name {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.plan-card__recommend {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+/* 金額表示 */
+.plan-card__price {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-top: 8px;
+}
+
+.plan-card--featured .plan-card__price {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.plan-card__price-num {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.plan-card--featured .plan-card__price-num {
+  color: var(--color-white);
+}
+
+/* プラン特徴リスト */
+.plan-card__features {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* #5 ハードコードの #475569 を CSS変数に統一 */
+.plan-card__features li {
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plan-card__features li:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+/* おすすめプランのリストを白系に */
+.plan-card--featured .plan-card__features li {
+  color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* =====================================================
+   お問い合わせセクション
+   ===================================================== */
+.contact {
+  background: linear-gradient(135deg, #1e40af 0%, var(--color-primary) 100%);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.contact__inner {
+  max-width: 640px;
+}
+
+.contact__body {
+  font-size: 1rem;
+  opacity: 0.92;
+  line-height: 1.85;
+  margin-top: 32px;
+  margin-bottom: 36px;
+}
+
+/* メールアドレスリンク */
+.contact__email {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  border-bottom: 3px solid var(--color-accent);
+  padding-bottom: 4px;
+  margin-bottom: 28px;
+  transition: opacity 0.2s;
+  word-break: break-all;
+}
+
+.contact__email:hover {
+  opacity: 0.75;
+}
+
+.contact__hours {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  letter-spacing: 0.03em;
+  margin-top: 8px;
+}
+
+/* =====================================================
+   フッター
+   ===================================================== */
+.footer {
+  background-color: var(--color-footer-bg);
+  padding: 28px 0;
+  text-align: center;
+}
+
+.footer__copy {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* =====================================================
+   レスポンシブ：タブレット（768px以下）
+   ===================================================== */
+@media (max-width: 768px) {
+  /* セクション余白を少し縮小 */
+  .section {
+    padding: 72px 0;
+  }
+
+  /* ヒーロータイトルを縮小 */
+  .hero__title {
+    font-size: 2.2rem;
+  }
+
+  /* プロフィールを縦並びに変更 */
+  .about__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .about__skills {
+    justify-content: center;
+  }
+
+  /* 実績グリッドを1カラムに変更 */
+  .works__grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* 料金グリッドを1カラムに変更 */
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* おすすめカードのscaleとshadowをリセット */
+  .plan-card--featured {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  .plan-card--featured:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* メールアドレスを少し縮小 */
+  .contact__email {
+    font-size: 1.25rem;
+  }
+}
+
+/* =====================================================
+   レスポンシブ：スマートフォン（480px以下）
+   ===================================================== */
+@media (max-width: 480px) {
+  /* スマホ用ヘッダー高さ変数を更新（ヒーローのpadding計算に使用） */
+  :root {
+    --header-height: 112px;
+  }
+
+  /* ヘッダーの高さを自動に（縦並びナビに対応） */
+  .header {
+    height: auto;
+    padding: 14px 0;
+  }
+
+  /* ロゴとナビを縦並びに切り替え */
+  .header__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ナビリンクを縦並びに切り替え */
+  .header__nav {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .header__nav-link {
+    padding: 4px 12px;
+  }
+
+  /* ヒーロー */
+  .hero {
+    padding-bottom: 64px;
+  }
+
+  .hero__title {
+    font-size: 1.65rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__sub {
+    font-size: 0.95rem;
+  }
+
+  /* CTAボタンを縦並びに */
+  .hero__cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* セクションタイトルを縮小 */
+  .section__title {
+    font-size: 1.6rem;
+  }
+
+  /* プロフィールのアバターを縮小 */
+  .about__avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 2.4rem;
+  }
+
+  .about__name {
+    font-size: 1.35rem;
+  }
+
+  /* 実績グリッドは全幅 */
+  .works__grid {
+    max-width: 100%;
+  }
+
+  /* 料金グリッドは全幅 */
+  .pricing__grid {
+    max-width: 100%;
+  }
+
+  /* プランカードのpadding縮小 */
+  .plan-card {
+    padding: 36px 20px 28px;
+  }
+
+  /* メールアドレスをさらに縮小 */
+  .contact__email {
+    font-size: 1rem;
+  }
+
+  /* フォームボタンを全幅に */
+  .btn--form {
+    max-width: 100%;
+  }
+}
